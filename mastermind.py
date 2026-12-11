@@ -37,11 +37,12 @@ grayedPawn = tk.PhotoImage(file=f("grayedPawn.png")).subsample(2, 2)
 grayedDot = tk.PhotoImage(file=f("grayedPawn.png")).subsample(4, 4)
 
 # GAME DATA
-correctCode = [None, None, None, None]
-currentInput = [None, None, None, None]
-previousInputs = [] # filled with 12 null lists. they'll be filled when the
-for i in range(0, 12):
-    previousInputs.append(None)
+correctCode: list[Colors | None] = [None] *4
+correctCodeNodes: list[tk.Label | None] = [None] *4
+currentInput: list[Colors | None] = [None] *4
+inputNodes: list[tk.Label | None] = [None] *4
+previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
+previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
 
 # SETUP WINDOW
 main = tk.Frame(window, bg="lightgray")
@@ -53,13 +54,21 @@ title.pack()
 computerCodeContainer = tk.Frame(main, bg="lightgray")
 computerCodeContainer.pack()
 
-computerCode1 = tk.Label(computerCodeContainer, image=grayedPawn)
-computerCode1.pack(side="left")
-computerCode2 = tk.Label(computerCodeContainer, image=grayedPawn)
-computerCode2.pack(side="left")
-computerCode3 = tk.Label(computerCodeContainer, image=grayedPawn)
-computerCode3.pack(side="left")
-computerCode4 = tk.Label(computerCodeContainer, image=grayedPawn)
-computerCode4.pack(side="left")
+# SETUP GAME
+for i in range(4): # CREATE 4 correct code nodes
+    node = tk.Label(computerCodeContainer, image=grayedPawn)
+    node.pack(side="left")
+    correctCodeNodes[i] = node
 
+for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
+    container = tk.Frame(main)
+    container.pack()
+    containerList: list[tk.Label | None] = [None] *4
+    for y in range(4): # Create 4 individuals color nodes
+        node = tk.Label(container, image=grayedPawn)
+        node.pack(side="left")
+        containerList[y] = node
+    previousNodes[i] = containerList # add list of colors to list :)
+
+# RUN GAME
 window.mainloop()
