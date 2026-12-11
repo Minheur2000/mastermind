@@ -96,5 +96,14 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
             mainIndex += 1
     previousResponsesNodes[i] = responsesList
 
+# input panel
+inputContainer = tk.Frame(main, bg=bgColor)
+inputContainer.pack(pady=(5, 0))
+tk.Label(inputContainer, text="Guess (click): ", bg=bgColor).pack(side="left", padx=(0, 3))
+for i in range(4): # input nodes
+    node = tk.Label(inputContainer, image=grayedPawn, bg=bgColor)
+    node.pack(side="left")
+    inputNodes[i] = node
+
 ### RUN GAME ###
 window.mainloop()
