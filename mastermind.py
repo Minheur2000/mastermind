@@ -23,17 +23,18 @@ folder = "resources/"
 def f(resource:str):
     return folder + resource
 
-blackPawn = tk.PhotoImage(file=f("blackPawn.png"))
-whitePawn = tk.PhotoImage(file=f("whitePawn.png"))
-redPawn = tk.PhotoImage(file=f("redPawn.png"))
-greenPawn = tk.PhotoImage(file=f("greenPawn.png"))
-bluePawn = tk.PhotoImage(file=f("bluePawn.png"))
-yellowPawn = tk.PhotoImage(file=f("yellowPawn.png"))
+blackPawn = tk.PhotoImage(file=f("blackPawn.png")).subsample(2, 2)
+whitePawn = tk.PhotoImage(file=f("whitePawn.png")).subsample(2, 2)
+redPawn = tk.PhotoImage(file=f("redPawn.png")).subsample(2, 2)
+greenPawn = tk.PhotoImage(file=f("greenPawn.png")).subsample(2, 2)
+bluePawn = tk.PhotoImage(file=f("bluePawn.png")).subsample(2, 2)
+yellowPawn = tk.PhotoImage(file=f("yellowPawn.png")).subsample(2, 2)
 
-blackDot = tk.PhotoImage(file=f("blackDot.png"))
-whiteDot = tk.PhotoImage(file=f("whiteDot.png"))
+blackDot = tk.PhotoImage(file=f("blackPawn.png")).subsample(4, 4)
+whiteDot = tk.PhotoImage(file=f("whitePawn.png")).subsample(4, 4)
 
-grayedPawn = tk.PhotoImage(file=f("grayedPawn.png"))
+grayedPawn = tk.PhotoImage(file=f("grayedPawn.png")).subsample(2, 2)
+grayedDot = tk.PhotoImage(file=f("grayedPawn.png")).subsample(4, 4)
 
 # GAME DATA
 correctCode = [None, None, None, None]
@@ -46,10 +47,10 @@ for i in range(0, 12):
 main = tk.Frame(window, bg="lightgray")
 main.pack(fill="both", expand=True)
 
-title = tk.Label(window, text="Mastermind", font=("Arial", 50), bg="lightgray")
+title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg="lightgray")
 title.pack()
 
-computerCodeContainer = tk.Frame(window, bg="lightgray")
+computerCodeContainer = tk.Frame(main, bg="lightgray")
 computerCodeContainer.pack()
 
 computerCode1 = tk.Label(computerCodeContainer, image=grayedPawn)
