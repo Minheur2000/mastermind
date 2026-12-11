@@ -1,5 +1,6 @@
 import tkinter as tk
 from enum import Enum
+from dataclasses import dataclass
 
 # DEFINING CONSTS
 class Colors(Enum):
@@ -9,6 +10,10 @@ class Colors(Enum):
     GREEN = 3
     BLUE = 4
     YELLOW = 5
+@dataclass
+class Response:
+    correct:int # amount of good color, good place
+    placement:int # amount of good color, wrong placement
 bgColor = "#C4C4C4"
 # TODO: check usefulness
 maxTries = 12
@@ -40,10 +45,14 @@ grayedDot = tk.PhotoImage(file=f("grayedPawn.png")).subsample(4, 4)
 # GAME DATA
 correctCode: list[Colors | None] = [None] *4 # the colors of the right code
 correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
+
 currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
 inputNodes: list[tk.Label | None] = [None] *4 # nodes of the input - change when user changes it
+
 previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
 previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
+previousResponses: list[Response | None] = [None] *12 # stores the response for the guesses
+previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to display response
 
 ### SETUP WINDOW ###
 # setup main container
@@ -73,6 +82,19 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
         node.pack(side="left")
         containerList[y] = node # store to container list
     previousNodes[i] = containerList # store container list in main list
+    # add computer response dots
+    responseGrid = tk.Frame(container, bg=bgColor) # mk sub-inner container : in 'container', right to the main color dots
+    responseGrid.pack()
+    responsesList: list[tk.Label | None] = [None] * 4
+    # create the grid
+    mainIndex = 0
+    for l in range(2): # lines
+        for c in range(2): # columns
+            node = tk.Label(responseGrid, image=grayedDot, bg=bgColor)
+            node.grid(row=l, column=c)
+            responsesList[mainIndex] = node
+            mainIndex += 1
+    previousResponsesNodes[i] = responsesList
 
 ### RUN GAME ###
 window.mainloop()
