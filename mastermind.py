@@ -35,6 +35,7 @@ redPawn = tk.PhotoImage(file=f("redPawn.png")).subsample(2, 2)
 greenPawn = tk.PhotoImage(file=f("greenPawn.png")).subsample(2, 2)
 bluePawn = tk.PhotoImage(file=f("bluePawn.png")).subsample(2, 2)
 yellowPawn = tk.PhotoImage(file=f("yellowPawn.png")).subsample(2, 2)
+colorLinked = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn]
 
 blackDot = tk.PhotoImage(file=f("blackPawn.png")).subsample(4, 4)
 whiteDot = tk.PhotoImage(file=f("whitePawn.png")).subsample(4, 4)
@@ -47,7 +48,7 @@ correctCode: list[Colors | None] = [None] *4 # the colors of the right code
 correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
 
 currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
-inputNodes: list[tk.Label | None] = [None] *4 # nodes of the input - change when user changes it
+inputNodes: list[tk.Button | None] = [None] *4 # nodes of the input - change when user changes it
 
 previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
 previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
@@ -58,6 +59,18 @@ previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *12 # stores
 # setup main container
 main = tk.Frame(window, bg=bgColor)
 main.pack(fill="both", expand=True)
+
+### DEF RUNTIMES ###
+def change_color(which:int, color:Colors):
+    pass
+def color_dialog(which:int):
+    # def dialog
+    dialog = tk.Toplevel(window, bg=bgColor)
+    dialog.title("Change color")
+    dialog.transient(window)
+    # def buttons
+    for color in Colors:
+        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda: change_color(which, color)).pack()
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
@@ -100,7 +113,7 @@ tk.Label(main, text="Guess (click): ", bg=bgColor).pack()
 inputContainer = tk.Frame(main, bg=bgColor)
 inputContainer.pack(pady=(5, 0))
 for i in range(4): # input nodes
-    node = tk.Label(inputContainer, image=grayedPawn, bg=bgColor)
+    node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda: color_dialog(i))
     node.pack(side="left")
     inputNodes[i] = node
 
