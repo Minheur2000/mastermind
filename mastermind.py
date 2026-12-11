@@ -75,7 +75,7 @@ for i in range(4): # CREATE 4 correct code nodes
 
 for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     container = tk.Frame(main, bg=bgColor) # mk inner container - then voided
-    container.pack()
+    container.pack(pady=(0, 7))
     containerList: list[tk.Label | None] = [None] *4 # stores the colors to be able to update
     for y in range(4): # Create 4 individuals color nodes
         node = tk.Label(container, image=grayedPawn, bg=bgColor)
@@ -84,7 +84,7 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     previousNodes[i] = containerList # store container list in main list
     # add computer response dots
     responseGrid = tk.Frame(container, bg=bgColor) # mk sub-inner container : in 'container', right to the main color dots
-    responseGrid.pack()
+    responseGrid.pack(padx=(5, 0))
     responsesList: list[tk.Label | None] = [None] * 4
     # create the grid
     mainIndex = 0
