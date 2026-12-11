@@ -64,10 +64,9 @@ title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
 title.pack(pady=(0, 20)) # padding 20px under
 
 # container for the correct code
+tk.Label(main, text="Correct code: ", bg=bgColor).pack()
 correctCodeContainer = tk.Frame(main, bg=bgColor)
 correctCodeContainer.pack(pady=(0, 40)) # separate from tries
-
-# SETUP GAME
 for i in range(4): # CREATE 4 correct code nodes
     node = tk.Label(correctCodeContainer, image=grayedPawn, bg=bgColor)
     node.pack(side="left")
@@ -97,9 +96,9 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     previousResponsesNodes[i] = responsesList
 
 # input panel
+tk.Label(main, text="Guess (click): ", bg=bgColor).pack()
 inputContainer = tk.Frame(main, bg=bgColor)
 inputContainer.pack(pady=(5, 0))
-tk.Label(inputContainer, text="Guess (click): ", bg=bgColor).pack(side="left", padx=(0, 3))
 for i in range(4): # input nodes
     node = tk.Label(inputContainer, image=grayedPawn, bg=bgColor)
     node.pack(side="left")
