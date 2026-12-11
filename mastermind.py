@@ -13,17 +13,25 @@ class Colors(Enum):
 maxTries = 12
 codeLength = 4
 
+# setup window
+window = tk.Tk()
+window.title("Mastermind")
+window.configure(background="lightgray")
+
 # ASSETS
 folder = "resources/"
-blackPawn = "blackPawn.png"
-whitePawn = "whitePawn.png"
-redPawn = "redPawn.png"
-greenPawn = "greenPawn.png"
-bluePawn = "bluePawn.png"
-yellowPawn = "yellowPawn.png"
+def f(resource:str):
+    return folder + resource
 
-blackDot = "blackDot.png"
-whiteDot = "whiteDot.png"
+blackPawn = tk.PhotoImage(file=f("blackPawn.png"))
+whitePawn = tk.PhotoImage(file=f("whitePawn.png"))
+redPawn = tk.PhotoImage(file=f("redPawn.png"))
+greenPawn = tk.PhotoImage(file=f("greenPawn.png"))
+bluePawn = tk.PhotoImage(file=f("bluePawn.png"))
+yellowPawn = tk.PhotoImage(file=f("yellowPawn.png"))
+
+blackDot = tk.PhotoImage(file=f("blackDot.png"))
+whiteDot = tk.PhotoImage(file=f("whiteDot.png"))
 
 # GAME DATA
 correctCode = [None, None, None, None]
@@ -31,3 +39,8 @@ currentInput = [None, None, None, None]
 previousInputs = [] # filled with 12 null lists. they'll be filled when the
 for i in range(0, 12):
     previousInputs.append(None)
+
+title = tk.Label(window, text="Mastermind", font=("Arial", 50))
+title.pack()
+
+window.mainloop()
