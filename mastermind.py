@@ -9,6 +9,7 @@ class Colors(Enum):
     GREEN = 3
     BLUE = 4
     YELLOW = 5
+bgColor = "#C4C4C4"
 # TODO: check usefulness
 maxTries = 12
 codeLength = 4
@@ -46,29 +47,29 @@ previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actu
 
 ### SETUP WINDOW ###
 # setup main container
-main = tk.Frame(window, bg="lightgray")
+main = tk.Frame(window, bg=bgColor)
 main.pack(fill="both", expand=True)
 
 # mk title
-title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg="lightgray")
+title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
 title.pack(pady=(0, 20)) # padding 20px under
 
 # container for the correct code
-correctCodeContainer = tk.Frame(main, bg="lightgray")
+correctCodeContainer = tk.Frame(main, bg=bgColor)
 correctCodeContainer.pack(pady=(0, 40)) # separate from tries
 
 # SETUP GAME
 for i in range(4): # CREATE 4 correct code nodes
-    node = tk.Label(correctCodeContainer, image=grayedPawn)
+    node = tk.Label(correctCodeContainer, image=grayedPawn, bg=bgColor)
     node.pack(side="left")
     correctCodeNodes[i] = node # add to list to be able to update
 
 for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
-    container = tk.Frame(main) # mk inner container - then voided
+    container = tk.Frame(main, bg=bgColor) # mk inner container - then voided
     container.pack()
     containerList: list[tk.Label | None] = [None] *4 # stores the colors to be able to update
     for y in range(4): # Create 4 individuals color nodes
-        node = tk.Label(container, image=grayedPawn)
+        node = tk.Label(container, image=grayedPawn, bg=bgColor)
         node.pack(side="left")
         containerList[y] = node # store to container list
     previousNodes[i] = containerList # store container list in main list
