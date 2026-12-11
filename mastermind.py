@@ -9,7 +9,7 @@ class Colors(Enum):
     GREEN = 3
     BLUE = 4
     YELLOW = 5
-
+# TODO: check usefulness
 maxTries = 12
 codeLength = 4
 
@@ -37,38 +37,41 @@ grayedPawn = tk.PhotoImage(file=f("grayedPawn.png")).subsample(2, 2)
 grayedDot = tk.PhotoImage(file=f("grayedPawn.png")).subsample(4, 4)
 
 # GAME DATA
-correctCode: list[Colors | None] = [None] *4
-correctCodeNodes: list[tk.Label | None] = [None] *4
-currentInput: list[Colors | None] = [None] *4
-inputNodes: list[tk.Label | None] = [None] *4
+correctCode: list[Colors | None] = [None] *4 # the colors of the right code
+correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
+currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
+inputNodes: list[tk.Label | None] = [None] *4 # nodes of the input - change when user changes it
 previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
 previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
 
-# SETUP WINDOW
+### SETUP WINDOW ###
+# setup main container
 main = tk.Frame(window, bg="lightgray")
 main.pack(fill="both", expand=True)
 
+# mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg="lightgray")
-title.pack()
+title.pack(pady=(0, 20)) # padding 20px under
 
-computerCodeContainer = tk.Frame(main, bg="lightgray")
-computerCodeContainer.pack()
+# container for the correct code
+correctCodeContainer = tk.Frame(main, bg="lightgray")
+correctCodeContainer.pack(pady=(0, 40)) # separate from tries
 
 # SETUP GAME
 for i in range(4): # CREATE 4 correct code nodes
-    node = tk.Label(computerCodeContainer, image=grayedPawn)
+    node = tk.Label(correctCodeContainer, image=grayedPawn)
     node.pack(side="left")
-    correctCodeNodes[i] = node
+    correctCodeNodes[i] = node # add to list to be able to update
 
 for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
-    container = tk.Frame(main)
+    container = tk.Frame(main) # mk inner container - then voided
     container.pack()
-    containerList: list[tk.Label | None] = [None] *4
+    containerList: list[tk.Label | None] = [None] *4 # stores the colors to be able to update
     for y in range(4): # Create 4 individuals color nodes
         node = tk.Label(container, image=grayedPawn)
         node.pack(side="left")
-        containerList[y] = node
-    previousNodes[i] = containerList # add list of colors to list :)
+        containerList[y] = node # store to container list
+    previousNodes[i] = containerList # store container list in main list
 
-# RUN GAME
+### RUN GAME ###
 window.mainloop()
