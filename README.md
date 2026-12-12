@@ -42,16 +42,16 @@ You will arrive in the app's folder. You will need to create the `.venv`:
 python -m venv .venv
 ```
 And activate (enter) it:
-* Linux:
 ```bash
+# Linux
 source .venv/bin/activate
 ```
-* Windows (PowerShell):
 ```powershell
+# PowerShell (Windows)
 .venv\Scripts\Activate.psl
 ```
-* Windows (command line):
 ```cmd
+REM cmd (command line, Windows)
 .venv\Scripts\activate.bat
 ```
 If you leave the venv, you will need to re-activate it. Once activate, your terminal should display something like this (the `(.venv)` is important here):<br>
