@@ -110,6 +110,8 @@ def color_dialog(which:int):
             free()
     dialog.bind("<Destroy>", on_destroy)
     lock()
+def submit():
+    pass
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
@@ -155,6 +157,8 @@ for i in range(4): # input nodes
     node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda fi=i: color_dialog(fi))
     node.pack(side="left")
     inputNodes[i] = node
+
+tk.Button(main, text="Submit", bg=bgColor, command=lambda: submit()).pack(pady=(scaled(5), 0))
 
 ### RUN GAME ###
 window.mainloop()
