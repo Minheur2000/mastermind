@@ -25,7 +25,7 @@ Right of the tries are the computer's response for this try. It is 4 dots that c
 ## Quick setup
 How to run the app ?
 
-> You will need to already need theses :
+> You will need to already know theses :
 > * Git installed
 > * Access to the terminal (linux) or, on Windows, PowerShell / the command line
 > * Python3 (correctly) installed
