@@ -91,8 +91,12 @@ def free():
         if not button:
             raise RuntimeError
         button.config(state=tk.NORMAL)
-def change_color(which:int, color:Colors):
-    pass
+def change_color(dialog:tk.Toplevel, which:int, color:Colors):
+    currentInput[which] = color
+    button = inputNodes[which]
+    assert button is not None
+    button.config(image=colorLinked[color.value])
+    dialog.destroy()
 def color_dialog(which:int):
     # def dialog
     dialog = tk.Toplevel(window, bg=bgColor)
@@ -100,7 +104,7 @@ def color_dialog(which:int):
     dialog.transient(window)
     # def buttons
     for color in Colors:
-        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda: change_color(which, color)).pack()
+        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda: change_color(dialog, which, color)).pack()
     def on_destroy(event):
         if event.widget == dialog:
             free()
