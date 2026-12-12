@@ -104,7 +104,7 @@ def color_dialog(which:int):
     dialog.transient(window)
     # def buttons
     for color in Colors:
-        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda: change_color(dialog, which, color)).pack()
+        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor)).pack()
     def on_destroy(event):
         if event.widget == dialog:
             free()
@@ -152,7 +152,7 @@ tk.Label(main, text="Guess (click): ", bg=bgColor).pack()
 inputContainer = tk.Frame(main, bg=bgColor)
 inputContainer.pack(pady=(scaled(5), 0))
 for i in range(4): # input nodes
-    node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda: color_dialog(i))
+    node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda fi=i: color_dialog(fi))
     node.pack(side="left")
     inputNodes[i] = node
 
