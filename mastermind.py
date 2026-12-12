@@ -102,6 +102,7 @@ def color_dialog(which:int):
     dialog = tk.Toplevel(window, bg=bgColor)
     dialog.title("Change color")
     dialog.transient(window)
+    tk.Label(dialog, text="New color:", bg=bgColor).pack(pady=(0, scaled(5)), padx=(scaled(100), scaled(100)))
     # def buttons
     for color in Colors:
         tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor)).pack()
