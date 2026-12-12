@@ -81,6 +81,16 @@ main = tk.Frame(window, bg=bgColor)
 main.pack(fill="both", expand=True)
 
 ### DEF RUNTIMES ###
+def lock():
+    for button in inputNodes:
+        if not button:
+            raise RuntimeError
+        button.config(state=tk.DISABLED)
+def free():
+    for button in inputNodes:
+        if not button:
+            raise RuntimeError
+        button.config(state=tk.NORMAL)
 def change_color(which:int, color:Colors):
     pass
 def color_dialog(which:int):
@@ -91,6 +101,11 @@ def color_dialog(which:int):
     # def buttons
     for color in Colors:
         tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda: change_color(which, color)).pack()
+    def on_destroy(event):
+        if event.widget == dialog:
+            free()
+    dialog.bind("<Destroy>", on_destroy)
+    lock()
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
