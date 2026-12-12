@@ -1,14 +1,18 @@
-import tkinter as tk
+import tkinter as tk # UI lib
+# data
 from enum import Enum
 from dataclasses import dataclass
-from fractions import Fraction
+from fractions import Fraction # scaler for imgs
+# env
+from dotenv import load_dotenv
+from os import getenv
 
 # DEFINING CONSTS
-UI_SCALE = 0.6  # default scale. >1 scales up <1 scales down.
-# input scale
-newScale = input("customScale ?\n")
-if newScale != "":
-    UI_SCALE = float(newScale)
+UI_SCALE = 1.0  # default scale. >1 scales up <1 scales down.
+load_dotenv()
+envScale = getenv("SCALE")
+if envScale:
+    UI_SCALE = float(envScale)
 def scaled(value: int) -> int:
     return max(1, round(value * UI_SCALE))
 
