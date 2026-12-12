@@ -1,8 +1,17 @@
 import tkinter as tk
 from enum import Enum
 from dataclasses import dataclass
+from fractions import Fraction
 
 # DEFINING CONSTS
+UI_SCALE = 0.6  # default scale. >1 scales up <1 scales down.
+# input scale
+newScale = input("customScale ?\n")
+if newScale != "":
+    UI_SCALE = float(newScale)
+def scaled(value: int) -> int:
+    return max(1, round(value * UI_SCALE))
+
 class Colors(Enum):
     BLACK = 0
     WHITE = 1
@@ -23,25 +32,32 @@ codeLength = 4
 window = tk.Tk()
 window.title("Mastermind")
 window.resizable(False, False)
+window.tk.call("tk", "scaling", float(window.tk.call("tk", "scaling")) * UI_SCALE)
 
 # ASSETS
 folder = "resources/"
 def f(resource:str):
     return folder + resource
 
-blackPawn = tk.PhotoImage(file=f("blackPawn.png")).subsample(2, 2)
-whitePawn = tk.PhotoImage(file=f("whitePawn.png")).subsample(2, 2)
-redPawn = tk.PhotoImage(file=f("redPawn.png")).subsample(2, 2)
-greenPawn = tk.PhotoImage(file=f("greenPawn.png")).subsample(2, 2)
-bluePawn = tk.PhotoImage(file=f("bluePawn.png")).subsample(2, 2)
-yellowPawn = tk.PhotoImage(file=f("yellowPawn.png")).subsample(2, 2)
+def make_photo(resource: str, base_subsample: int):
+    ratio = Fraction(UI_SCALE / base_subsample).limit_denominator(16)
+    return tk.PhotoImage(file=f(resource)).zoom(
+        ratio.numerator, ratio.numerator
+    ).subsample(ratio.denominator, ratio.denominator)
+
+blackPawn = make_photo("blackPawn.png", 2)
+whitePawn = make_photo("whitePawn.png", 2)
+redPawn = make_photo("redPawn.png", 2)
+greenPawn = make_photo("greenPawn.png", 2)
+bluePawn = make_photo("bluePawn.png", 2)
+yellowPawn = make_photo("yellowPawn.png", 2)
 colorLinked = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn]
 
-blackDot = tk.PhotoImage(file=f("blackPawn.png")).subsample(4, 4)
-whiteDot = tk.PhotoImage(file=f("whitePawn.png")).subsample(4, 4)
+blackDot = make_photo("blackPawn.png", 4)
+whiteDot = make_photo("whitePawn.png", 4)
 
-grayedPawn = tk.PhotoImage(file=f("grayedPawn.png")).subsample(2, 2)
-grayedDot = tk.PhotoImage(file=f("grayedPawn.png")).subsample(4, 4)
+grayedPawn = make_photo("grayedPawn.png", 2)
+grayedDot = make_photo("grayedPawn.png", 4)
 
 # GAME DATA
 correctCode: list[Colors | None] = [None] *4 # the colors of the right code
@@ -74,12 +90,12 @@ def color_dialog(which:int):
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
-title.pack(pady=(0, 20)) # padding 20px under
+title.pack(pady=(0, scaled(20))) # padding 20px under
 
 # container for the correct code
 tk.Label(main, text="Correct code: ", bg=bgColor).pack()
 correctCodeContainer = tk.Frame(main, bg=bgColor)
-correctCodeContainer.pack(pady=(0, 40)) # separate from tries
+correctCodeContainer.pack(pady=(0, scaled(40))) # separate from tries
 for i in range(4): # CREATE 4 correct code nodes
     node = tk.Label(correctCodeContainer, image=grayedPawn, bg=bgColor)
     node.pack(side="left")
@@ -87,7 +103,7 @@ for i in range(4): # CREATE 4 correct code nodes
 
 for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     container = tk.Frame(main, bg=bgColor) # mk inner container - then voided
-    container.pack(pady=(0, 7))
+    container.pack(pady=(0, scaled(7)))
     containerList: list[tk.Label | None] = [None] *4 # stores the colors to be able to update
     for y in range(4): # Create 4 individuals color nodes
         node = tk.Label(container, image=grayedPawn, bg=bgColor)
@@ -96,7 +112,7 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     previousNodes[i] = containerList # store container list in main list
     # add computer response dots
     responseGrid = tk.Frame(container, bg=bgColor) # mk sub-inner container : in 'container', right to the main color dots
-    responseGrid.pack(padx=(5, 0))
+    responseGrid.pack(padx=(scaled(5), 0))
     responsesList: list[tk.Label | None] = [None] * 4
     # create the grid
     mainIndex = 0
@@ -111,7 +127,7 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
 # input panel
 tk.Label(main, text="Guess (click): ", bg=bgColor).pack()
 inputContainer = tk.Frame(main, bg=bgColor)
-inputContainer.pack(pady=(5, 0))
+inputContainer.pack(pady=(scaled(5), 0))
 for i in range(4): # input nodes
     node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda: color_dialog(i))
     node.pack(side="left")
