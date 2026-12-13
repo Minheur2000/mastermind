@@ -76,6 +76,8 @@ previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actu
 previousResponses: list[Response | None] = [None] *12 # stores the response for the guesses
 previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to display response
 
+submitButton: tk.Button | None
+
 ### SETUP WINDOW ###
 # setup main container
 main = tk.Frame(window, bg=bgColor)
@@ -84,14 +86,16 @@ main.pack(fill="both", expand=True)
 ### DEF RUNTIMES ###
 def lock():
     for button in inputNodes:
-        if not button:
-            raise RuntimeError
+        assert button is not None
         button.config(state=tk.DISABLED)
+    assert submitButton is not None
+    submitButton.config(state=tk.DISABLED)
 def free():
     for button in inputNodes:
-        if not button:
-            raise RuntimeError
+        assert button is not None
         button.config(state=tk.NORMAL)
+    assert submitButton is not None
+    submitButton.config(state=tk.NORMAL)
 def change_color(dialog:tk.Toplevel, which:int, color:Colors):
     currentInput[which] = color
     button = inputNodes[which]
@@ -160,7 +164,9 @@ for i in range(4): # input nodes
     node.pack(side="left")
     inputNodes[i] = node
 
-tk.Button(main, text="Submit", bg=bgColor, command=lambda: submit()).pack(pady=(scaled(5), 0))
+submitButton = tk.Button(main, text="Submit", bg=bgColor, command=lambda: submit())
+assert submitButton is not None
+submitButton.pack(pady=(scaled(5), 0))
 
 ### RUN GAME ###
 window.mainloop()
