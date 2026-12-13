@@ -127,7 +127,10 @@ def color_dialog(which:int):
     tk.Label(dialog, text="New color:", bg=bgColor).pack(pady=(0, scaled(5)), padx=(scaled(100), scaled(100)))
     # def buttons
     for color in Colors:
-        tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor)).pack()
+        btn = tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor))
+        if color in currentInput:
+            btn.config(state=tk.DISABLED)
+        btn.pack()
     def on_destroy(event):
         if event.widget == dialog:
             free()
