@@ -4,6 +4,8 @@ import random
 from enum import Enum
 from dataclasses import dataclass
 from fractions import Fraction # scaler for imgs
+from tkinter import messagebox
+
 # env
 from dotenv import load_dotenv
 from os import getenv
@@ -75,6 +77,7 @@ previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 l
 previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
 previousResponses: list[Response | None] = [None] *12 # stores the response for the guesses
 previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to display response
+used_tries:int = 0
 
 submitButton: tk.Button | None
 
@@ -96,6 +99,20 @@ def free():
         button.config(state=tk.NORMAL)
     assert submitButton is not None
     submitButton.config(state=tk.NORMAL)
+def won():
+    pass
+def lost():
+    pass
+def calculate_response():
+    good = 0
+    wrong = 0
+    for colorIndex in range(4):
+        if currentInput[colorIndex] == correctCode[colorIndex]:
+            good += 1
+        else:
+            if currentInput[colorIndex] in correctCode:
+                wrong += 1
+    return Response(good, wrong)
 def change_color(dialog:tk.Toplevel, which:int, color:Colors):
     currentInput[which] = color
     button = inputNodes[which]
@@ -117,7 +134,42 @@ def color_dialog(which:int):
     dialog.bind("<Destroy>", on_destroy)
     lock()
 def submit():
-    pass
+    # Assert input is correct
+    if None in currentInput:
+        messagebox.showerror("Invalid code", "Please fill the four buttons !", parent=window)
+        return
+    # display try
+    global used_tries
+    previousInputs[used_tries] = currentInput
+    try_nodes = previousNodes[used_tries]
+    assert try_nodes is not None
+    for nodeIndex in range(4):
+        try_node = try_nodes[nodeIndex]
+        color = currentInput[nodeIndex]
+        assert try_node is not None and color is not None
+        try_node.config(image=colorLinked[color.value])
+    # display computer response
+    response = calculate_response()
+    previousResponses[used_tries] = response
+    try_answer_nodes = previousResponsesNodes[used_tries]
+    assert try_answer_nodes is not None
+    for i in range(response.correct):
+        node = try_answer_nodes[i]
+        assert node is not None
+        node.config(image=whiteDot)
+    for i in range(response.placement):
+        node = try_answer_nodes[i + response.correct]
+        assert node is not None
+        node.config(image=blackDot)
+    # increment try
+    used_tries += 1
+    # check if correct combination
+    if currentInput == correctCode: # check winning: correct code
+        lock()
+        won()
+    if used_tries == 12: # check loss: all attempts used
+        lock()
+        lost()
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
