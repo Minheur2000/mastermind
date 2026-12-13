@@ -99,10 +99,6 @@ def free():
         button.config(state=tk.NORMAL)
     assert submitButton is not None
     submitButton.config(state=tk.NORMAL)
-def won():
-    pass
-def lost():
-    pass
 def calculate_response():
     good = 0
     wrong = 0
@@ -136,6 +132,10 @@ def color_dialog(which:int):
             free()
     dialog.bind("<Destroy>", on_destroy)
     lock()
+def reveal():
+    lock()
+    for i in range(4):
+        correctCodeNodes[i].config(image=colorLinked[correctCode[i].value])
 def submit():
     # Assert input is correct
     if None in currentInput:
@@ -168,11 +168,11 @@ def submit():
     used_tries += 1
     # check if correct combination
     if currentInput == correctCode: # check winning: correct code
-        lock()
-        won()
+        reveal()
+        messagebox.showinfo("Game finished", "You found he code and won !")
     if used_tries == 12: # check loss: all attempts used
-        lock()
-        lost()
+        reveal()
+        messagebox.showinfo("Game finished", "You did not find the code...")
 
 # mk title
 title = tk.Label(main, text="Mastermind", font=("Arial", 50), bg=bgColor)
