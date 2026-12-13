@@ -121,7 +121,7 @@ def color_dialog(which:int):
     # def buttons
     for color in Colors:
         btn = tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor))
-        if color in currentInput:
+        if color == currentInput[which]:
             btn.config(state=tk.DISABLED)
         btn.pack()
     def on_destroy(event):
