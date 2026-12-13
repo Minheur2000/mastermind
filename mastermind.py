@@ -31,9 +31,6 @@ class Response:
     correct:int # amount of good color, good place
     placement:int # amount of good color, wrong placement
 bgColor = "#C4C4C4"
-# TODO: check usefulness
-maxTries = 12
-codeLength = 4
 
 # setup window
 window = tk.Tk()
