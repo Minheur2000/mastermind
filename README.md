@@ -4,10 +4,10 @@
 ## Rules
 The game has two players. The first one chooses a 4-long color code with 6 different colors possible. The players should first decide if using two times the same color in the code is allowed (harder).
 
-The guesser should now try a code with the colors he has. Then, the other player tells him how many correctly placed colors and how many incorrectly placed colors there are. Finally, the guesser takes another turn. The guesser has 12 turns to find the code and win, else he loses.
+The guesser should now try a code with the colors he has. Then, the other player tells him how many correctly placed colors and how many incorrectly placed colors there are by giving him pins : a white pin means a correctly placed pawn, and a black one means a correct color but incorrect placement. Finally, the guesser takes another turn. The guesser has 12 turns to find the code and win, else he loses.
 
 ## How the program does it
-You play against a computer : you are the guesser. The computer won't use two times the same color. You select which spot you want to change, then the color you want it to have. Then, you press the submit button and the computer responds with how many correctly placed / incorrectly placed / wrong colors you have.
+You play against a computer : you are the guesser. The computer won't use two times the same color. You select which spot you want to change, then the color you want it to have. Then, you press the submit button and the computer responds with four pins: white, black or gray (respectively: correct, wrong placement, and wrong).
 
 ## What you have on screen
 You first have the title, then the game's content :
@@ -16,11 +16,10 @@ You first have the title, then the game's content :
 * The 11th try
 * ...
 * The 1st try
-* Your actual input plus the submit button
-* The buttons to choose which input you are changing
-* The buttons to choose which color to change to
+* Your actual input: the rings are button you can press to change their color
+* The submit button
 
-Right of the tries are the computer's response for this try. It is 4 dots that can be white (x whites means x correctly placed), black (x blacks means x incorrectly placed) or empty (x empty means x wrong).
+Right of the tries are the computer's response for this try. They are for dots respecting the rules given in *[how](#How%20the%20program%20does%20it)*.
 
 ## Quick setup
 How to run the app ?
