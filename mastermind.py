@@ -1,4 +1,5 @@
 import tkinter as tk # UI lib
+import random
 # data
 from enum import Enum
 from dataclasses import dataclass
@@ -64,7 +65,7 @@ grayedPawn = make_photo("grayedPawn.png", 2)
 grayedDot = make_photo("grayedPawn.png", 4)
 
 # GAME DATA
-correctCode: list[Colors | None] = [None] *4 # the colors of the right code
+correctCode: list[Colors] = random.sample(list(Colors), 4) # the colors of the right code
 correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
 
 currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
