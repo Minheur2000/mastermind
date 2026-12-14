@@ -107,6 +107,12 @@ def calculate_response():
                 wrong += 1
     return Response(good, wrong)
 def change_color(dialog:tk.Toplevel, which:int, color:Colors):
+    if color in currentInput:
+        to_reset = currentInput.index(color)
+        currentInput[to_reset] = None
+        node_to_reset = inputNodes[to_reset]
+        assert node_to_reset is not None
+        node_to_reset.config(image=grayedPawn)
     currentInput[which] = color
     button = inputNodes[which]
     assert button is not None
