@@ -36,7 +36,7 @@ First, copy the repo:
 git clone --branch <version> --single-branch https://github.com/Minheur2000/mastermind.git
 cd mastermind
 ```
-Replace `<version>` with the lastest tag (currently : `1.0`)
+Replace `<version>` with the lastest tag (currently : `1.1`)
 
 You will arrive in the app's folder. You will need to create the `.venv`:
 ```bash
