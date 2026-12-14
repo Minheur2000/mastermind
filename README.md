@@ -33,9 +33,11 @@ How to run the app ?
 
 First, copy the repo:
 ```bash
-git clone https://github.com/Minheur2000/mastermind.git
+git clone --branch <version> --single-branch https://github.com/Minheur2000/mastermind.git
 cd mastermind
 ```
+Replace `<version>` with the lastest tag (currently : `1.0`)
+
 You will arrive in the app's folder. You will need to create the `.venv`:
 ```bash
 python -m venv .venv
