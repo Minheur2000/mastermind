@@ -16,8 +16,9 @@ TOTAL_AVAILABLE_COLORS = 8 # depends on the length of Colors
 UI_SCALE:float = 1.0  # default scale. >1 scales up <1 scales down.
 CODE_LENGTH:int = 4 # length of the code
 COLOR_AMOUNT:int = 6 # default colors : between 4 and 8
+MAX_TRIES:int = 12 # default tries : 12
 def dotenv_loading():
-    global UI_SCALE, CODE_LENGTH, COLOR_AMOUNT
+    global UI_SCALE, CODE_LENGTH, COLOR_AMOUNT, MAX_TRIES
     load_dotenv()
     env_scale = getenv("SCALE")
     if env_scale:
@@ -28,6 +29,9 @@ def dotenv_loading():
     env_colors = getenv("COLORS")
     if env_colors and int(env_colors) >= CODE_LENGTH:
         COLOR_AMOUNT = min(int(env_colors), TOTAL_AVAILABLE_COLORS)
+    env_tries = getenv("TRIES")
+    if env_tries:
+        MAX_TRIES = max(int(env_tries), 1)
 dotenv_loading()
 def scaled(value: int) -> int:
     return max(1, round(value * UI_SCALE))
@@ -88,10 +92,10 @@ correctCodeNodes: list[tk.Label | None] = [None] *CODE_LENGTH # the elements of 
 currentInput: list[Colors | None] = [None] *CODE_LENGTH # current colors inputted or None if not inputted
 inputNodes: list[tk.Button | None] = [None] *CODE_LENGTH # nodes of the input - change when user changes it
 
-previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
-previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
-previousResponses: list[Response | None] = [None] *12 # stores the response for the guesses
-previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to display response
+previousInputs: list[list[Colors | None] | None] = [None] *MAX_TRIES # filled with lists of the colors
+previousNodes: list[list[tk.Label | None] | None] = [None] *MAX_TRIES # stores the actual nodes to update when the color changes
+previousResponses: list[Response | None] = [None] *MAX_TRIES # stores the response for the guesses
+previousResponsesNodes: list[list[tk.Label | None] | None] = [None] *MAX_TRIES # stores the actual nodes to display response
 used_tries:int = 0
 
 submitButton: tk.Button | None
@@ -192,7 +196,7 @@ def submit():
         reveal()
         messagebox.showinfo("Game finished", "You found he code and won !")
         return # make sure we don't "loose" if we won on the 12th try
-    if used_tries == 12: # check loss: all attempts used
+    if used_tries == MAX_TRIES: # check loss: all attempts used
         reveal()
         messagebox.showinfo("Game finished", "You did not find the code...")
 
@@ -209,7 +213,7 @@ for i in range(CODE_LENGTH): # CREATE correct code nodes
     node.pack(side="left")
     correctCodeNodes[i] = node # add to list to be able to update
 
-for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
+for i in range(MAX_TRIES): # fill null previous inputs and previous try nodes
     container = tk.Frame(main, bg=bgColor) # mk inner container - then voided
     container.pack(pady=(0, scaled(7)))
     containerList: list[tk.Label | None] = [None] *CODE_LENGTH # stores the colors to be able to update
