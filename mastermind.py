@@ -26,6 +26,8 @@ class Colors(Enum):
     GREEN = 3
     BLUE = 4
     YELLOW = 5
+    MAGENTA = 6
+    ORANGE = 7
 @dataclass
 class Response:
     correct:int # amount of good color, good place
@@ -55,7 +57,9 @@ redPawn = make_photo("redPawn.png", 2)
 greenPawn = make_photo("greenPawn.png", 2)
 bluePawn = make_photo("bluePawn.png", 2)
 yellowPawn = make_photo("yellowPawn.png", 2)
-colorLinked = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn]
+magentaPawn = make_photo("magentaPawn.png", 2)
+orangePawn = make_photo("orangePawn.png", 2)
+colorLinked = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn, magentaPawn, orangePawn]
 
 blackDot = make_photo("blackPawn.png", 4)
 whiteDot = make_photo("whitePawn.png", 4)
