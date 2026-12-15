@@ -12,10 +12,18 @@ from os import getenv
 
 # DEFINING CONSTS
 UI_SCALE = 1.0  # default scale. >1 scales up <1 scales down.
-load_dotenv()
-envScale = getenv("SCALE")
-if envScale:
-    UI_SCALE = float(envScale)
+COLOR_AMOUNT = 10 # default colors : between 4 and 10
+def dotenv_loading():
+    load_dotenv()
+    env_scale = getenv("SCALE")
+    if env_scale:
+        global UI_SCALE
+        UI_SCALE = float(env_scale)
+    env_colors = getenv("COLORS")
+    if env_colors:
+        global COLOR_AMOUNT
+        COLOR_AMOUNT = env_colors
+dotenv_loading()
 def scaled(value: int) -> int:
     return max(1, round(value * UI_SCALE))
 
