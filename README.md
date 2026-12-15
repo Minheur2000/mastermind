@@ -58,7 +58,7 @@ How to run the app ?
 git clone --branch <version> --single-branch https://github.com/Minheur2000/mastermind.git
 cd mastermind
 ```
-Replace `<version>` with the lastest tag (currently : `1.1`)
+Replace `<version>` with the lastest tag (currently : `1.2`)
 
 You will arrive in the app's folder.
 ### Creating the `.venv`
