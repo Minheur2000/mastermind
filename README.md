@@ -9,17 +9,39 @@ The guesser should now try a code with the colors he has. Then, the other player
 ## How the program does it
 You play against a computer : you are the guesser. The computer won't use two times the same color. You select which spot you want to change, then the color you want it to have. Then, you press the submit button and the computer responds with four pins: white, black or gray (respectively: correct, wrong placement, and wrong).
 
-## What you have on screen
-You first have the title, then the game's content :
-* All away up, the hidden code the computer chose
-* The 12th try
-* The 11th try
-* ...
-* The 1st try
-* Your actual input: the rings are button you can press to change their color
+## What changes ?
+This game gives you control about how you play the game. Thanks to the `.env` file (see [here](#config--customization)).
+You can customize :
+* The amount of tries you have
+* The length of the code
+* The amount of colors you have
+
+## Play the game
+### What you have on screen
+* Title
+* Correct code (hidden)
+* Your tries :
+  * Aligned from the left, the color pawns
+  * To the right, the answer of the computer
+* Your actual input (clickable pawns to change the colors)
 * The submit button
 
-Right of the tries are the computer's response for this try. They are for dots respecting the rules given in *[how](#How%20the%20program%20does%20it)*.
+### Important points
+* The code won't contain two times the same color.
+* If you select a color already in your input, the corresponding pawn will change to gray
+* Gray mean "nothing" or "unaffected"
+* In the response :
+  * A white dot means there is a **correctly placed** pawn
+  * A black dot means there's a color that **is** in the code, but **not in the right place**
+  * A brown dot means there's a color **not** in the code.
+
+### How to play
+1. Start the game
+2. The computer automatically chooses a code
+3. Start guessing : click the pawns to change their colors
+4. Click the submit button to actually try
+5. Read the answer given by the computer
+6. Try again !
 
 ## Quick setup
 How to run the app ?
@@ -31,14 +53,15 @@ How to run the app ?
 > 
 > Plus, we assume you know a minimum how to use a terminal.
 
-First, copy the repo:
+### Copy the repo
 ```bash
 git clone --branch <version> --single-branch https://github.com/Minheur2000/mastermind.git
 cd mastermind
 ```
 Replace `<version>` with the lastest tag (currently : `1.1`)
 
-You will arrive in the app's folder. You will need to create the `.venv`:
+You will arrive in the app's folder.
+### Creating the `.venv`
 ```bash
 python -m venv .venv
 ```
@@ -59,7 +82,8 @@ If you leave the venv, you will need to re-activate it. Once activate, your term
 ![](resources/terminal-venv.png)<br>
 It means you have *activated* the venv and that you can continue. You will have to re-activate it each time (or use an IDE doing it for you).
 
-Then, install the dependencies:
+### Installing dependencies
+Load the dependencies file:
 ```bash
 pip install -r requirements.txt
 ```
@@ -74,12 +98,14 @@ If a demonstration window appears, it works. If it doesn't:
 sudo dnf install python3-tkinter
 ```
 
-Now, the app is ready. Still in your venv, you should be able to run the `mastermind.py` file, and it should start the game:
+### Run the app
+Still in your venv, you should be able to run the `mastermind.py` file, and it should start the game:
 ```bash
 python mastermind.py
 ```
 
-The app risk to be too small or too big tho. You can use the `.env` to change this, copy the file
+### Config & customization
+The app risk to be too small or too big tho. You might also want other customization. You can use the `.env` to change this, copy the file
 ```bash
 # Linux
 cp .env.default .env
@@ -92,7 +118,5 @@ Copy-Item .env.default .env
 REM cmd
 copy .env.default .env
 ```
-Then open the `.env` file in your text editor and change the `SCALE` value.
-* <1 scales down
-* \>1 scales up
-You can Change it a bit, and you'll eventually find a good scale for your monitor.
+Then open the `.env` file in your text editor. You can see the example `.env` file [here](.env.default).
+From now the documentation directly in the file should be self-explanatory.
