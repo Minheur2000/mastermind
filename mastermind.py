@@ -1,5 +1,6 @@
 import tkinter as tk # UI lib
 import random
+import math
 # data
 from enum import Enum
 from dataclasses import dataclass
@@ -11,18 +12,22 @@ from dotenv import load_dotenv
 from os import getenv
 
 # DEFINING CONSTS
+TOTAL_AVAILABLE_COLORS = 8 # depends on the length of Colors
 UI_SCALE:float = 1.0  # default scale. >1 scales up <1 scales down.
-COLOR_AMOUNT:int = 10 # default colors : between 4 and 10
+CODE_LENGTH:int = 4 # length of the code
+COLOR_AMOUNT:int = 6 # default colors : between 4 and 8
 def dotenv_loading():
+    global UI_SCALE, CODE_LENGTH, COLOR_AMOUNT
     load_dotenv()
     env_scale = getenv("SCALE")
     if env_scale:
-        global UI_SCALE
         UI_SCALE = float(env_scale)
+    env_length = getenv("LENGTH")
+    if env_length:
+        CODE_LENGTH = max(2, min(int(env_length), TOTAL_AVAILABLE_COLORS))
     env_colors = getenv("COLORS")
-    if env_colors:
-        global COLOR_AMOUNT
-        COLOR_AMOUNT = int(env_colors)
+    if env_colors and int(env_colors) >= CODE_LENGTH:
+        COLOR_AMOUNT = min(int(env_colors), TOTAL_AVAILABLE_COLORS)
 dotenv_loading()
 def scaled(value: int) -> int:
     return max(1, round(value * UI_SCALE))
@@ -77,11 +82,11 @@ grayedPawn = make_photo("grayedPawn.png", 2)
 grayedDot = make_photo("grayedPawn.png", 4)
 
 # GAME DATA
-correctCode: list[Colors] = random.sample(allowedColors, 4) # the colors of the right code
-correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
+correctCode: list[Colors] = random.sample(allowedColors, CODE_LENGTH) # the colors of the right code
+correctCodeNodes: list[tk.Label | None] = [None] *CODE_LENGTH # the elements of the code : change them once game finish to reveal
 
-currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
-inputNodes: list[tk.Button | None] = [None] *4 # nodes of the input - change when user changes it
+currentInput: list[Colors | None] = [None] *CODE_LENGTH # current colors inputted or None if not inputted
+inputNodes: list[tk.Button | None] = [None] *CODE_LENGTH # nodes of the input - change when user changes it
 
 previousInputs: list[list[Colors | None] | None] = [None] *12 # filled with 12 lists of the colors
 previousNodes: list[list[tk.Label | None] | None] = [None] *12 # stores the actual nodes to update when the color changes
@@ -112,7 +117,7 @@ def free():
 def calculate_response():
     good = 0
     wrong = 0
-    for colorIndex in range(4):
+    for colorIndex in range(CODE_LENGTH):
         if currentInput[colorIndex] == correctCode[colorIndex]:
             good += 1
         else:
@@ -150,7 +155,7 @@ def color_dialog(which:int):
     lock()
 def reveal():
     lock()
-    for i in range(4):
+    for i in range(CODE_LENGTH):
         correctCodeNodes[i].config(image=colorLinked[correctCode[i].value])
 def submit():
     # Assert input is correct
@@ -162,7 +167,7 @@ def submit():
     previousInputs[used_tries] = currentInput
     try_nodes = previousNodes[used_tries]
     assert try_nodes is not None
-    for nodeIndex in range(4):
+    for nodeIndex in range(CODE_LENGTH):
         try_node = try_nodes[nodeIndex]
         color = currentInput[nodeIndex]
         assert try_node is not None and color is not None
@@ -199,7 +204,7 @@ title.pack(pady=(0, scaled(20))) # padding 20px under
 tk.Label(main, text="Correct code: ", bg=bgColor).pack()
 correctCodeContainer = tk.Frame(main, bg=bgColor)
 correctCodeContainer.pack(pady=(0, scaled(40))) # separate from tries
-for i in range(4): # CREATE 4 correct code nodes
+for i in range(CODE_LENGTH): # CREATE correct code nodes
     node = tk.Label(correctCodeContainer, image=grayedPawn, bg=bgColor)
     node.pack(side="left")
     correctCodeNodes[i] = node # add to list to be able to update
@@ -207,8 +212,8 @@ for i in range(4): # CREATE 4 correct code nodes
 for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     container = tk.Frame(main, bg=bgColor) # mk inner container - then voided
     container.pack(pady=(0, scaled(7)))
-    containerList: list[tk.Label | None] = [None] *4 # stores the colors to be able to update
-    for y in range(4): # Create 4 individuals color nodes
+    containerList: list[tk.Label | None] = [None] *CODE_LENGTH # stores the colors to be able to update
+    for y in range(CODE_LENGTH): # Create individuals color nodes
         node = tk.Label(container, image=grayedPawn, bg=bgColor)
         node.pack(side="left")
         containerList[y] = node # store to container list
@@ -216,11 +221,14 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
     # add computer response dots
     responseGrid = tk.Frame(container, bg=bgColor) # mk sub-inner container : in 'container', right to the main color dots
     responseGrid.pack(padx=(scaled(5), 0))
-    responsesList: list[tk.Label | None] = [None] * 4
+    responsesList: list[tk.Label | None] = [None] * CODE_LENGTH
     # create the grid
     mainIndex = 0
     for l in range(2): # lines
-        for c in range(2): # columns
+        column_range:int = math.floor(CODE_LENGTH /2) # first take /2 rounded : 4 > 2 and 11 > 5
+        if l == 0 and CODE_LENGTH % 2 != 0: # if the first round AND we are impair : +1 (meaning 4 still 2 but 11 will be 6) - second line gets floored
+            column_range +=1
+        for c in range(column_range): # columns
             node = tk.Label(responseGrid, image=grayedDot, bg=bgColor)
             node.grid(row=l, column=c)
             responsesList[mainIndex] = node
@@ -231,7 +239,7 @@ for i in range(12): # fill 12 null previous inputs and 12 previous try nodes
 tk.Label(main, text="Guess (click): ", bg=bgColor).pack()
 inputContainer = tk.Frame(main, bg=bgColor)
 inputContainer.pack(pady=(scaled(5), 0))
-for i in range(4): # input nodes
+for i in range(CODE_LENGTH): # input nodes
     node = tk.Button(inputContainer, image=grayedPawn, bg=bgColor, command=lambda fi=i: color_dialog(fi))
     node.pack(side="left")
     inputNodes[i] = node
