@@ -186,6 +186,7 @@ def submit():
     if currentInput == correctCode: # check winning: correct code
         reveal()
         messagebox.showinfo("Game finished", "You found he code and won !")
+        return # make sure we don't "loose" if we won on the 12th try
     if used_tries == 12: # check loss: all attempts used
         reveal()
         messagebox.showinfo("Game finished", "You did not find the code...")
