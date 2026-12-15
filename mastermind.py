@@ -36,6 +36,7 @@ class Colors(Enum):
     YELLOW = 5
     MAGENTA = 6
     ORANGE = 7
+allowedColors: list[Colors] = list(Colors)[:COLOR_AMOUNT]
 @dataclass
 class Response:
     correct:int # amount of good color, good place
@@ -67,7 +68,7 @@ bluePawn = make_photo("bluePawn.png", 2)
 yellowPawn = make_photo("yellowPawn.png", 2)
 magentaPawn = make_photo("magentaPawn.png", 2)
 orangePawn = make_photo("orangePawn.png", 2)
-colorLinked = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn, magentaPawn, orangePawn]
+colorLinked:list[tk.PhotoImage] = [blackPawn, whitePawn, redPawn, greenPawn, bluePawn, yellowPawn, magentaPawn, orangePawn][:COLOR_AMOUNT]
 
 blackDot = make_photo("blackPawn.png", 4)
 whiteDot = make_photo("whitePawn.png", 4)
@@ -76,7 +77,7 @@ grayedPawn = make_photo("grayedPawn.png", 2)
 grayedDot = make_photo("grayedPawn.png", 4)
 
 # GAME DATA
-correctCode: list[Colors] = random.sample(list(Colors), 4) # the colors of the right code
+correctCode: list[Colors] = random.sample(allowedColors, 4) # the colors of the right code
 correctCodeNodes: list[tk.Label | None] = [None] *4 # the elements of the code : change them once game finish to reveal
 
 currentInput: list[Colors | None] = [None] *4 # current 4 colors inputted or None if not inputted
@@ -137,7 +138,7 @@ def color_dialog(which:int):
     dialog.transient(window)
     tk.Label(dialog, text="New color:", bg=bgColor).pack(pady=(0, scaled(5)), padx=(scaled(100), scaled(100)))
     # def buttons
-    for color in Colors:
+    for color in allowedColors:
         btn = tk.Button(dialog, image=colorLinked[color.value], bg=bgColor, command=lambda fcolor=color: change_color(dialog, which, fcolor))
         if color == currentInput[which]:
             btn.config(state=tk.DISABLED)
